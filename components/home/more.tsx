@@ -12,6 +12,7 @@ import { ROUTES } from "@/lib/nav";
 import { useScreen } from "@/lib/screenutil";
 import { useLanguage } from "@/lib/stores/language";
 import { body } from "./parts";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 
 // ---------------- Google reviews ----------------
 export function WebGoogleReviewsSection({ header }: { header?: ReactNode }) {
@@ -197,8 +198,7 @@ export function FoodKingFooter() {
   );
   const brand = (
     <div>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/images/logo3.png" alt="" width={isDesktop ? 70 : 60} height={isDesktop ? 70 : 60} style={{ objectFit: "contain" }} />
+      <BrandLogo variant="yellow" width={isDesktop ? 240 : 210} />
       <div style={{ height: 16 }} />
       <div style={{ color: "rgba(255,255,255,.7)", fontSize: 14, lineHeight: 1.7, fontWeight: 400 }}>{t("brandDescription")}</div>
       <div style={{ height: 24 }} />
@@ -301,7 +301,7 @@ export function DownloadAppModal({ onClose }: { onClose: () => void }) {
   useEffect(() => { if (left <= 0) close(); }, [left]); // eslint-disable-line react-hooks/exhaustive-deps
   const open = (url: string) => window.open(url, "_blank", "noopener");
   const poppins = "var(--font-poppins), sans-serif";
-  const logo = compact ? 72 : 100;
+  const logo = compact ? 220 : 280;
   const store = (icon: string, tag: string, name: string, url: string) => <StoreButton icon={icon} tagline={tag} name={name} onTap={() => open(url)} />;
   const IOS = "https://apps.apple.com/pk/app/saborly/id6761368370", AND = "https://play.google.com/store/apps/details?id=com.saborly.soely";
   const stacked = Math.min(460, width - 32) - (compact ? 40 : 64) < 360;
@@ -310,10 +310,7 @@ export function DownloadAppModal({ onClose }: { onClose: () => void }) {
       <div style={{ width: "100%", maxWidth: 460, maxHeight: "100%", overflow: "auto", position: "relative", background: "#fff", borderRadius: compact ? 20 : 24, boxShadow: "0 20px 40px rgba(0,0,0,.2)",
         transform: shown && !closing ? "scale(1)" : "scale(.6)", transition: "transform 400ms cubic-bezier(.175,.885,.32,1.275)" }}>
         <div style={{ display: "flex", justifyContent: "center", padding: `${compact ? 20 : 34}px 0`, background: `linear-gradient(135deg, ${C.primary}, ${withOpacity(C.primary, 0.8)})` }}>
-          <div style={{ width: logo, height: logo, boxSizing: "border-box", padding: 6, background: "#fff", borderRadius: compact ? 20 : 24, boxShadow: "0 10px 20px rgba(0,0,0,.12)" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/images/logo3.png" alt="" style={{ width: "100%", height: "100%", objectFit: "contain" }} />
-          </div>
+          <BrandLogo variant="white" width={logo} priority />
         </div>
         <div style={{ position: "absolute", top: 12, right: 12, width: 40, height: 40 }}>
           <Tap ariaLabel="Close" onClick={close} style={{ width: 40, height: 40, position: "relative" }}>

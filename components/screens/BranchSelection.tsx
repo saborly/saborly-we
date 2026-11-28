@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { C, withOpacity } from "@/lib/colors";
 import { Icon } from "@/components/ui/Icon";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Spinner, Tap } from "@/components/ui/primitives";
 import { api, classifyError } from "@/lib/api";
 import { detectUserLocation } from "@/lib/geolocation";
@@ -131,8 +132,7 @@ export function BranchSelection() {
 
   const form = (
     <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch" }}>
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src="/assets/images/logo3.png" alt="Saborly" style={{ width: `min(100%, ${(h(88) * 300) / 93}px)`, height: "auto", aspectRatio: "300 / 93", objectFit: "contain", alignSelf: "center" }} />
+      <BrandLogo width={300} priority style={{ alignSelf: "center" }} />
       <div style={{ height: h(20) }} />
       <div style={{ textAlign: "center", fontFamily: poppins, fontSize: sp(20), fontWeight: 700, color: INK, lineHeight: 1.25 }}>Choose your branch</div>
       <div style={{ height: h(6) }} />

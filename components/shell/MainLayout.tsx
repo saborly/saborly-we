@@ -1,7 +1,7 @@
 "use client";
 import { ReactNode, useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import Image from "next/image";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { C, withOpacity } from "@/lib/colors";
 import { Icon } from "@/components/ui/Icon";
 import { Tap, fmt2 } from "@/components/ui/primitives";
@@ -112,11 +112,11 @@ function Logo() {
   const { rv } = useScreen();
   const router = useRouter();
   const { t } = useLanguage();
-  const lw = rv(100, 120, 140), lh = rv(40, 45, 50), pad = rv(4, 6, 10);
+  const lw = rv(120, 150, 168), lh = rv(40, 45, 50), pad = rv(4, 6, 10);
   return (
     <div style={{ padding: `0 ${pad}px` }}>
-      <Tap onClick={() => router.push(ROUTES.home)} style={{ width: lw, height: lh, position: "relative", transition: "all 200ms" }}>
-        <Image src="/assets/images/logo3.png" alt={t("appLogo")} fill sizes="140px" style={{ objectFit: "contain" }} priority />
+      <Tap onClick={() => router.push(ROUTES.home)} style={{ width: lw, maxWidth: "100%", height: lh, display: "flex", alignItems: "center", transition: "all 200ms" }}>
+        <BrandLogo width={lw} alt={t("appLogo")} priority />
       </Tap>
     </div>
   );

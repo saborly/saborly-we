@@ -3,6 +3,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { C, withOpacity } from "@/lib/colors";
 import { Icon } from "@/components/ui/Icon";
+import { BrandLogo } from "@/components/ui/BrandLogo";
 import { Spinner, Tap } from "@/components/ui/primitives";
 import { FoodItemCard } from "@/components/cards/FoodItemCard";
 import { LanguageSelector } from "@/components/shell/LanguageSelector";
@@ -245,10 +246,7 @@ function HomeMobileAppBar({ onClearSearchSilently, onClearSearch }: { onClearSea
     <header style={{ flex: "none", height: h(78), boxSizing: "border-box", background: C.surface, borderBottom: `1px solid ${C.divider}`, display: "flex", alignItems: "center", padding: "0 16px" }}>
       <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", justifyContent: "center" }}>
         <Tap onClick={() => { onClearSearch(); router.push(ROUTES.home); }} style={{ padding: `${h(2)}px ${w(2)}px` }}>
-          <div style={{ maxHeight: h(48), maxWidth: w(140), aspectRatio: "3 / 1", height: h(48) > w(140) / 3 ? w(140) / 3 : h(48), position: "relative" }}>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/assets/images/logo3.png" alt={t("appLogo")} style={{ width: "100%", height: "100%", objectFit: "contain" }} />
-          </div>
+          <BrandLogo width={w(150)} alt={t("appLogo")} priority />
         </Tap>
         <div style={{ height: h(2) }} />
         <Tap onClick={() => router.push(ROUTES.branchChange)} style={{ display: "flex", alignItems: "center", minWidth: 0 }}>
